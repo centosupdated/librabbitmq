@@ -1,11 +1,12 @@
 Name: librabbitmq
 Summary: C-language AMQP client library
 Version: 0.8.0
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: MIT
 Group: System Environment/Libraries
 URL: https://github.com/alanxz/rabbitmq-c
 Source0: https://github.com/alanxz/rabbitmq-c/releases/download/v%{version}/rabbitmq-c-%{version}.tar.gz
+Patch0: rabbitmq-c-0.8.0-CVE-2019-18609.patch
 
 BuildRequires: cmake > 2.8
 BuildRequires: openssl-devel
@@ -36,6 +37,7 @@ This package contains examples built using librabbitmq.
 
 %prep
 %setup -q -n rabbitmq-c-%{version}
+%patch0 -p1 -b .CVE-2019-18609
 
 %build
 %cmake -DBUILD_EXAMPLES:BOOL=ON \
@@ -73,6 +75,9 @@ make test
 %doc %{_mandir}/man*/*
 
 %changelog
+* Wed Mar 04 2020 Than Ngo <than@redhat.com> - 0.8.0-3
+- Resolves: #1809991, CVE-2019-18609 - integer overflow
+
 * Mon Dec 04 2017 Than Ngo <than@redhat.com> - 0.8.0-2
 - Related: #1363736 - fix explicit package version requirement
 
