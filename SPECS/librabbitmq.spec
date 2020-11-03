@@ -10,10 +10,11 @@
 Name:      librabbitmq
 Summary:   Client library for AMQP
 Version:   0.9.0
-Release:   1%{?dist}
+Release:   2%{?dist}
 License:   MIT
 URL:       https://github.com/alanxz/rabbitmq-c
 Source0:   https://github.com/alanxz/rabbitmq-c/archive/v%{version}.tar.gz
+Patch0:    rabbitmq-c-0.9.0-CVE-2019-18609.patch
 
 BuildRequires: gcc
 BuildRequires: cmake > 2.8
@@ -55,6 +56,7 @@ amqp-publish        Publish a message on an AMQP server
 
 %prep
 %setup -q -n rabbitmq-c-%{version}
+%patch0 -p1 -b .CVE-2019-18609
 
 # Copy sources to be included in -devel docs.
 cp -pr examples Examples
@@ -104,6 +106,9 @@ make test
 
 
 %changelog
+* Mon Apr 06 2020 Than Ngo <than@redhat.com> - 0.9.0-2
+- Resolves: #1809992, CVE-2019-18609
+
 * Thu Jun 28 2018 Than Ngo <than@redhat.com> - 0.9.0-1
 - update to 0.9.0
 
